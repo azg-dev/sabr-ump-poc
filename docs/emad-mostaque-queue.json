@@ -1,18 +1,38 @@
 {
- "note": "Emad Mostaque's podcast appearances, newest first, rated. His thesis across 2026: capitalism breaks inside ~1000 days as AI undercuts wages, and the fix is citizen-owned AI (his ii/Intelligent Internet project), not UBI. New appearances are added here as they come out. Start with the Impact Theory Oct 1 2026 episode or the Peter McCormack one; the 2023 Impact Theory classic is the origin story.",
+ "note": "Emad Mostaque's podcast appearances and selected companion clips, newest first. Start with Impact Theory's October 2026 episode or The Peter McCormack Show for his argument about AI, wages and ownership. The earlier interviews show how his forecasts have changed.",
  "items": [
   {
    "order": 1,
+   "vid": "xm8Z-S9QX1c",
+   "title": "Google & Anthropic Will Merge, NVIDIA Collapses & Bitcoin Hits $200K in 2027 | EP #323",
+   "source": "Peter H. Diamandis",
+   "stars": 4,
+   "why": "Moonshots #323 (Dec 17): the panel makes 2027 predictions about AI, physics and markets. Mostaque gives his own physics prediction at 1:12:18. 1h45m.",
+   "group": "Late 2026: the current thesis",
+   "release": "2026-12-20"
+  },
+  {
+   "order": 2,
+   "vid": "zPQ_tOXu-bw",
+   "title": "OpenAI Strikes Back With GPT-6.3 Astra, AI's Soft Nationalization, and Vance Rejects UBI | EP #322",
+   "source": "Peter H. Diamandis",
+   "stars": 4,
+   "why": "Moonshots #322 (Dec 15): Mostaque joins the panel to discuss AI agents, nationalization and wider ownership as an alternative to UBI. 2h13m.",
+   "group": "Late 2026: the current thesis",
+   "release": "2026-12-20"
+  },
+  {
+   "order": 3,
    "vid": "AQj6sNDlLF8",
    "title": "\"Should Normal People Be Scared of AI?\" Emad Mostaque Warns: YES",
    "source": "The Beyond Tomorrow Podcast with Julian Issa",
    "stars": 4,
-   "why": "Newest (Dec 10): the full current thesis for a general audience, 2h12m.",
+   "why": "Dec 10: his current thesis for a general audience, 2h12m.",
    "group": "Late 2026: the current thesis",
    "release": "2026-12-11"
   },
   {
-   "order": 2,
+   "order": 4,
    "vid": "SnpN6n_W3d0",
    "title": "Have We Already Reached AGI? - Emad Mostaque",
    "source": "The Beyond Tomorrow Podcast with Julian Issa",
@@ -22,17 +42,17 @@
    "release": "2026-12-11"
   },
   {
-   "order": 3,
-   "vid": "WsdcF7EEvhM",
-   "title": "Forget UBI. You'll Get Paid Just for Being Human",
-   "source": "Tom Bilyeu (Impact Theory)",
-   "stars": 5,
-   "why": "Impact Theory, Oct 1 2026: why UBI fails and what replaces it. 767K views, 1h45m.",
+   "order": 5,
+   "vid": "HhUt9ioO5QU",
+   "title": "Tesla-SpaceX Deal Dies, OpenAI Stalls at $50B, & Dario: Pause AI Only If China Does | EP#320",
+   "source": "Peter H. Diamandis",
+   "stars": 4,
+   "why": "Moonshots #320 (Dec 9): panel on OpenAI revenue, AI economics and the proposed U.S.–China pause. 2h04m.",
    "group": "Late 2026: the current thesis",
-   "release": "2026-12-11"
+   "release": "2026-12-13"
   },
   {
-   "order": 4,
+   "order": 6,
    "vid": "L2sWTZLyHiQ",
    "title": "AI Just Hit a Tipping Point",
    "source": "Raoul Pal The Journey Man",
@@ -42,7 +62,17 @@
    "release": "2026-12-11"
   },
   {
-   "order": 5,
+   "order": 7,
+   "vid": "WsdcF7EEvhM",
+   "title": "Forget UBI. You'll Get Paid Just for Being Human",
+   "source": "Tom Bilyeu (Impact Theory)",
+   "stars": 5,
+   "why": "Impact Theory, Oct 1 2026: why UBI fails and what replaces it. 767K views, 1h45m.",
+   "group": "Late 2026: the current thesis",
+   "release": "2026-12-11"
+  },
+  {
+   "order": 8,
    "vid": "7GpUcvwXKhM",
    "title": "AI Labs Are Playing Russian Roulette With Humanity",
    "source": "Risk Takers",
@@ -52,7 +82,27 @@
    "release": "2026-12-11"
   },
   {
-   "order": 6,
+   "order": 9,
+   "vid": "imvMSPfBk-k",
+   "title": "AI Insider: Things Are About to Get Much Worse",
+   "source": "The Jordan Harbinger Show",
+   "stars": 4,
+   "why": "Jordan Harbinger episode 1382: job displacement, the cost of digital labor and who owns the systems. 1h10m.",
+   "group": "Late 2026: the current thesis",
+   "release": "2026-12-13"
+  },
+  {
+   "order": 10,
+   "vid": "Z_vg3tiiZQ8",
+   "title": "Roman Yampolskiy vs Emad Mostaque: I Was The Only Optimist",
+   "source": "Dr Brian Keating",
+   "stars": 4,
+   "why": "Sep 1: Mostaque and Roman Yampolskiy debate whether distributing AI capabilities makes society safer. 53 min.",
+   "group": "Late 2026: the current thesis",
+   "release": "2026-12-13"
+  },
+  {
+   "order": 11,
    "vid": "oOIJ8m2rSC4",
    "title": "AI CEO: Your Economic Life Expectancy Ends In 2 Years",
    "source": "The Peter McCormack Show",
@@ -62,7 +112,7 @@
    "release": "2026-12-11"
   },
   {
-   "order": 7,
+   "order": 12,
    "vid": "-K2-nmznM-w",
    "title": "Emad Mostaque: You Have 800 Days Before AI Takes Over",
    "source": "New Era Finance Podcast",
@@ -72,7 +122,7 @@
    "release": "2026-12-11"
   },
   {
-   "order": 8,
+   "order": 13,
    "vid": "pSUyLfirP8Y",
    "title": "Urgent Update - AI Sputnik Moment: Kimi K3 Released w/ Emad Mostaque",
    "source": "Peter H. Diamandis (Moonshots)",
@@ -82,7 +132,7 @@
    "release": "2026-12-11"
   },
   {
-   "order": 9,
+   "order": 14,
    "vid": "uEr8PN3v3Z0",
    "title": "You Have Less Than 1000 Days Left Before AI Will Take Your Job",
    "source": "The Beyond Tomorrow Podcast with Julian Issa",
@@ -92,7 +142,7 @@
    "release": "2026-12-11"
   },
   {
-   "order": 10,
+   "order": 15,
    "vid": "oopwD8yoYqQ",
    "title": "AGI Will Never Be Yours | Open Commons Ep. 3",
    "source": "Open Commons",
@@ -102,7 +152,17 @@
    "release": "2026-12-11"
   },
   {
-   "order": 11,
+   "order": 16,
+   "vid": "tMBXbN6ZiKc",
+   "title": "The AI Insider Giving Humanity 50/50 Odds (And What Tips the Scale) | Emad Mostaque",
+   "source": "André Duqum",
+   "stars": 3,
+   "why": "Mar 31: a long conversation on Mostaque’s economic timeline and what he thinks could improve the odds. 2h27m.",
+   "group": "Early 2026: jobs and ownership",
+   "release": "2026-12-13"
+  },
+  {
+   "order": 17,
    "vid": "ziLmtuLm-LU",
    "title": "In the Next 1,000 Days, AI Will Break the Global Economy",
    "source": "Tom Bilyeu (Impact Theory)",
@@ -112,7 +172,7 @@
    "release": "2026-12-11"
   },
   {
-   "order": 12,
+   "order": 18,
    "vid": "qWDi9I2Tmmk",
    "title": "50% Of Jobs Will Be Displaced - Terrifying Future of AI",
    "source": "Tom Bilyeu (Impact Theory)",
@@ -122,7 +182,7 @@
    "release": "2026-12-11"
   },
   {
-   "order": 13,
+   "order": 19,
    "vid": "Se91Pn3xxSs",
    "title": "You Have 3 Years Left BEFORE Everything Gets Rewritten",
    "source": "Tom Bilyeu (Impact Theory)",

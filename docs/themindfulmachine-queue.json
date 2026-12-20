@@ -1,5 +1,5 @@
 {
- "note": "Edward Ashdown's AI-futurism essays: short, sharp arguments about what AI does to work, money and reality itself. 8 videos since Sep 2026, roughly weekly; new uploads are added here as they come out. Watched in upload order, the argument compounds.",
+ "note": "Edward Ashdown's essays on AI, work and society. This playlist follows the channel in upload order, with new videos added as they come out.",
  "items": [
   {
    "order": 1,
@@ -54,7 +54,7 @@
   {
    "order": 6,
    "vid": "hr5_lzUQCDY",
-   "title": "2045: A Day in the Life of an AI G**ner",
+   "title": "2045: A Day in the Life of a Dopamine Addict",
    "source": "The Mindful Machine",
    "stars": 3,
    "why": "Speculative fiction episode; the weakest structurally but the most memorable. 12 min, Nov 20.",
@@ -80,6 +80,26 @@
    "why": "Latest: what the frontier-model race hides from view. 15 min, Dec 7.",
    "group": "AI-futurism essays",
    "release": "2026-12-11"
+  },
+  {
+   "order": 9,
+   "vid": "E9gA-ZWbUC0",
+   "title": "BREAKING: Congress Is Coming for Local AI",
+   "source": "The Mindful Machine",
+   "stars": 4,
+   "why": "Ashdown argues that two U.S. bills could restrict local AI and access to open model weights. A starting point for reading the proposals, not a legal summary.",
+   "group": "AI-futurism essays",
+   "release": "2026-12-13"
+  },
+  {
+   "order": 10,
+   "vid": "lRbxUzFhsys",
+   "title": "While You Were Laughing at Zuckerberg...",
+   "source": "The Mindful Machine",
+   "stars": 3,
+   "why": "Dec 17 upload from Ashdown’s AI-futurism series. Rating is provisional.",
+   "group": "AI-futurism essays",
+   "release": "2026-12-20"
   }
  ]
 }
