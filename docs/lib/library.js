@@ -13,6 +13,7 @@ const QUEUES = {
   'The Mindful Machine': { remote: 'https://raw.githubusercontent.com/azg-dev/sabr-ump-poc/main/docs/themindfulmachine-queue.json', local: 'themindfulmachine-queue.json', order: 'order' },
   'Emad Mostaque': { remote: 'https://raw.githubusercontent.com/azg-dev/sabr-ump-poc/main/docs/emad-mostaque-queue.json', local: 'emad-mostaque-queue.json', order: 'order' },
   'Stanford CS193T': { remote: 'https://raw.githubusercontent.com/azg-dev/sabr-ump-poc/main/docs/cs193t-queue.json', local: 'cs193t-queue.json', order: 'order' },
+  'Gramps Said': { remote: 'https://raw.githubusercontent.com/azg-dev/sabr-ump-poc/main/docs/gramps-said-queue.json', local: 'gramps-said-queue.json', order: 'order' },
 };
 
 function todaySG() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' }); }
