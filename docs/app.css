@@ -134,3 +134,11 @@ details.transcript p { font-size: 15px; line-height: 1.55; color: var(--text); m
 /* Queue intro note (Skills pages) */
 .queue-note { grid-column: 1/-1; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .card .sub.also { color: var(--warn); margin-top: 2px; }
+
+/* Chapter jump list and source links (course lectures) */
+.chapters { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.chapters .chap { width: 100%; display: flex; gap: 10px; align-items: baseline; text-align: left; background: none; border: 0; border-radius: 6px; padding: 6px; color: var(--text); font: inherit; font-size: 13.5px; line-height: 1.45; cursor: pointer; }
+.chapters .chap:hover, .chapters .chap:focus-visible { background: rgba(91,140,255,.12); }
+.chapters .chap .t { flex: none; color: var(--accent); font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.card .sub.links { display: block; margin-top: 8px; }
+.card .sub.links a { color: var(--accent); font-size: 12px; margin-right: 12px; display: inline-block; }

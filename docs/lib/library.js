@@ -12,6 +12,7 @@ const QUEUES = {
   'VIK-on': { remote: 'https://raw.githubusercontent.com/azjhf-dev/sabr-ump-poc/main/docs/vikon-queue.json', local: 'vikon-queue.json', order: 'order' },
   'The Mindful Machine': { remote: 'https://raw.githubusercontent.com/azg-dev/sabr-ump-poc/main/docs/themindfulmachine-queue.json', local: 'themindfulmachine-queue.json', order: 'order' },
   'Emad Mostaque': { remote: 'https://raw.githubusercontent.com/azg-dev/sabr-ump-poc/main/docs/emad-mostaque-queue.json', local: 'emad-mostaque-queue.json', order: 'order' },
+  'Stanford CS193T': { remote: 'https://raw.githubusercontent.com/azg-dev/sabr-ump-poc/main/docs/cs193t-queue.json', local: 'cs193t-queue.json', order: 'order' },
 };
 
 function todaySG() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' }); }
@@ -102,6 +103,12 @@ function renderChips(cfg) {
   }
 }
 
+function mmss(t) {
+  const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return h ? h + ':' + pad(m) + ':' + pad(sec) : m + ':' + pad(sec);
+}
+
 function renderQueue(grid, queue, cfg) {
   grid.classList.add('queue-grid');
   $('#empty').hidden = true;
@@ -123,7 +130,11 @@ function renderQueue(grid, queue, cfg) {
       const box = document.createElement('div'); box.style.cssText = 'position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;';
       const img = document.createElement('img'); img.loading = 'lazy'; img.src = 'https://i.ytimg.com/vi/' + i.vid + '/hqdefault.jpg'; img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
       box.appendChild(img);
-      box.onclick = () => { box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + i.vid + '?autoplay=1" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; };
+      const openAt = (start) => {
+        const q = start ? '?autoplay=1&start=' + start : '?autoplay=1';
+        box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + i.vid + q + '" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      };
+      box.onclick = () => openAt(0);
       const meta = document.createElement('div'); meta.className = 'meta';
       meta.innerHTML = '<p class="title"></p><div class="sub"><span class="src"></span><span class="rt"></span></div><div class="sub why"></div>';
       meta.querySelector('.title').textContent = i.title;
@@ -137,6 +148,29 @@ function renderQueue(grid, queue, cfg) {
         dup.className = 'sub also';
         dup.textContent = 'Also under ' + i.also;
         meta.appendChild(dup);
+      }
+      if (i.chapters && i.chapters.length) {
+        const det = document.createElement('details'); det.className = 'transcript';
+        const sum = document.createElement('summary'); sum.textContent = 'Chapters · ' + i.chapters.length;
+        const ol = document.createElement('ol'); ol.className = 'chapters';
+        for (const c of i.chapters) {
+          const li = document.createElement('li');
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'chap';
+          const t = document.createElement('span'); t.className = 't'; t.textContent = mmss(c.t);
+          const l = document.createElement('span'); l.textContent = c.label;
+          b.append(t, l);
+          b.onclick = () => { openAt(c.t); if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest' }); };
+          li.appendChild(b); ol.appendChild(li);
+        }
+        det.append(sum, ol); meta.appendChild(det);
+      }
+      if (i.links && i.links.length) {
+        const lk = document.createElement('div'); lk.className = 'sub links';
+        for (const l of i.links) {
+          const a = document.createElement('a'); a.href = l.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.label;
+          lk.appendChild(a);
+        }
+        meta.appendChild(lk);
       }
       if (i.content) {
         const det = document.createElement('details'); det.className = 'transcript';

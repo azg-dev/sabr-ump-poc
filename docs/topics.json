@@ -6,6 +6,12 @@
   ],
   "categories": [
     {
+      "name": "Courses",
+      "topics": [
+        "Stanford CS193T"
+      ]
+    },
+    {
       "name": "Creators",
       "topics": [
         "Craig Dennis",

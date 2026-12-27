@@ -1,0 +1,87 @@
+{
+ "note": "Stanford CS193T: Thinking with AI (Autumn 2026, taught by Cynthia Bailey), recorded and published free by Stanford Online. This page is an accompaniment to the course: the official lecture plays here with its own chapters, and the course site plus the full nine-lecture study index are linked. Chapter marks are the lecture's own section starts, not a transcript.",
+ "items": [
+  {
+   "order": 1,
+   "vid": "ho00IesajkY",
+   "title": "How AI Agents Work: Connectors, MCP & Agent Safety",
+   "source": "Stanford Online · CS193T Lecture 5",
+   "group": "Lecture 5 · AI taking action",
+   "stars": 4,
+   "why": "Cynthia Bailey on what changes when a model stops writing and starts acting: connectors and MCP, the seven-part agent spec, the analyze-act-observe loop, the elephant and the goldfish method, and the security questions that come with giving an agent permissions. 58:52.",
+   "release": "2026-12-27",
+   "chapters": [
+    {
+     "t": 0,
+     "label": "Intro: connectors, agents, and agent safety"
+    },
+    {
+     "t": 140,
+     "label": "What are AI connectors?"
+    },
+    {
+     "t": 201,
+     "label": "Email example: generative vs agentic AI"
+    },
+    {
+     "t": 453,
+     "label": "How AI tool calls work: next-token JSON"
+    },
+    {
+     "t": 645,
+     "label": "Connector instructions in the context window"
+    },
+    {
+     "t": 1001,
+     "label": "Model Context Protocol (MCP) and MCP servers"
+    },
+    {
+     "t": 1085,
+     "label": "Seven-part anatomy of an AI agent"
+    },
+    {
+     "t": 1414,
+     "label": "Analyze, act, observe: the agent loop"
+    },
+    {
+     "t": 1658,
+     "label": "Human in the loop and stopping conditions"
+    },
+    {
+     "t": 1774,
+     "label": "The elephant and the goldfish method"
+    },
+    {
+     "t": 2302,
+     "label": "Running the goldfish test loop"
+    },
+    {
+     "t": 2513,
+     "label": "Agent safety: what's the worst that could happen?"
+    },
+    {
+     "t": 3194,
+     "label": "Least privilege access for AI agents"
+    },
+    {
+     "t": 3321,
+     "label": "Prompt injection via LinkedIn and web search"
+    }
+   ],
+   "links": [
+    {
+     "label": "Course site · CS193T Autumn 2026",
+     "href": "https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/"
+    },
+    {
+     "label": "Lecture 5 · slides and notes",
+     "href": "https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/05-agents/"
+    },
+    {
+     "label": "Study index · all nine lectures",
+     "href": "https://cs193t-thinking-with-ai-study.surge.sh/"
+    }
+   ]
+  }
+ ]
+}
