@@ -130,7 +130,13 @@ function renderQueue(grid, queue, cfg) {
       const box = document.createElement('div'); box.style.cssText = 'position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;';
       const img = document.createElement('img'); img.loading = 'lazy'; img.src = 'https://i.ytimg.com/vi/' + i.vid + '/hqdefault.jpg'; img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
       box.appendChild(img);
+      if (i.external) {
+        const badge = document.createElement('span'); badge.className = 'ext-badge'; badge.textContent = 'Opens on YouTube';
+        box.appendChild(badge);
+      }
+      const watchUrl = 'https://www.youtube.com/watch?v=' + i.vid;
       const openAt = (start) => {
+        if (i.external) { window.open(watchUrl + (start ? '&t=' + start + 's' : ''), '_blank', 'noopener'); return; }
         const q = start ? '?autoplay=1&start=' + start : '?autoplay=1';
         box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + i.vid + q + '" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
       };
@@ -155,12 +161,19 @@ function renderQueue(grid, queue, cfg) {
         const ol = document.createElement('ol'); ol.className = 'chapters';
         for (const c of i.chapters) {
           const li = document.createElement('li');
-          const b = document.createElement('button'); b.type = 'button'; b.className = 'chap';
           const t = document.createElement('span'); t.className = 't'; t.textContent = mmss(c.t);
           const l = document.createElement('span'); l.textContent = c.label;
-          b.append(t, l);
-          b.onclick = () => { openAt(c.t); if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest' }); };
-          li.appendChild(b); ol.appendChild(li);
+          if (i.external) {
+            const a = document.createElement('a'); a.className = 'chap';
+            a.href = watchUrl + '&t=' + c.t + 's'; a.target = '_blank'; a.rel = 'noopener';
+            a.append(t, l); li.appendChild(a);
+          } else {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'chap';
+            b.append(t, l);
+            b.onclick = () => { openAt(c.t); if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest' }); };
+            li.appendChild(b);
+          }
+          ol.appendChild(li);
         }
         det.append(sum, ol); meta.appendChild(det);
       }

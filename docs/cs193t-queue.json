@@ -1,5 +1,5 @@
 {
- "note": "Stanford CS193T: Thinking with AI (Autumn 2026, taught by Cynthia Bailey), recorded and published free by Stanford Online. This page is an accompaniment to the course: the official lecture plays here with its own chapters, and the course site plus the full nine-lecture study index are linked. Chapter marks are the lecture's own section starts, not a transcript.",
+ "note": "Stanford CS193T: Thinking with AI (Autumn 2026, taught by Cynthia Bailey), recorded and published free by Stanford Online. This page is an accompaniment to the course: the chapters jump to the lecture on YouTube, and the course site plus the full nine-lecture study index are linked. Stanford has embedding switched off for this recording, so playback opens on YouTube rather than inside this page. Chapter marks are the lecture's own section starts, not a transcript.",
  "items": [
   {
    "order": 1,
@@ -81,7 +81,8 @@
      "label": "Study index · all nine lectures",
      "href": "https://cs193t-thinking-with-ai-study.surge.sh/"
     }
-   ]
+   ],
+   "external": true
   }
  ]
 }
