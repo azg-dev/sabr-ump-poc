@@ -156,7 +156,7 @@ function renderQueue(grid, queue, cfg) {
         meta.appendChild(dup);
       }
       if (i.chapters && i.chapters.length) {
-        const det = document.createElement('details'); det.className = 'transcript';
+        const det = document.createElement('details'); det.className = 'chapters-box';
         const sum = document.createElement('summary'); sum.textContent = 'Chapters · ' + i.chapters.length;
         const ol = document.createElement('ol'); ol.className = 'chapters';
         for (const c of i.chapters) {
