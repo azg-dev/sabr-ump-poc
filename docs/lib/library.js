@@ -1,6 +1,6 @@
 import { allClips, deleteClip } from './db.js';
 
-const state = { topic: null, tech: null, clips: [], queues: {} };
+const state = { topic: null, tech: null, clips: [], queues: {}, counts: {}, pending: {}, cfg: null };
 const QUEUES = {
   'Craig Dennis': { remote: 'https://raw.githubusercontent.com/azg-dev/sabr-ump-poc/main/docs/craig-queue.json', local: 'craig-queue.json', order: 'release' },
   '3070 8GB to 16GB VRAM Mod': { remote: 'https://raw.githubusercontent.com/azjhf-dev/sabr-ump-poc/main/docs/skills-3070-vram-queue.json', local: 'skills-3070-vram-queue.json', order: 'order', skills: true },
@@ -30,10 +30,23 @@ async function loadQueue(cfg) {
   return { items: sorted, note: (j && j.note) || null };
 }
 
-async function loadQueues() {
-  const out = {};
-  for (const [topic, cfg] of Object.entries(QUEUES)) out[topic] = await loadQueue(cfg);
-  return out;
+async function loadCounts() {
+  try { return await (await fetch('queue-counts.json', { cache: 'no-store' })).json(); } catch (e) { return {}; }
+}
+
+function ensureQueue(topic) {
+  if (state.queues[topic]) return Promise.resolve(state.queues[topic]);
+  if (state.pending[topic]) return state.pending[topic];
+  const cfg = QUEUES[topic];
+  if (!cfg) return Promise.resolve(null);
+  state.pending[topic] = loadQueue(cfg).then(q => {
+    delete state.pending[topic];
+    if (!q) return null;
+    state.queues[topic] = q;
+    state.counts[topic] = q.items.length;
+    return q;
+  }, () => { delete state.pending[topic]; return null; });
+  return state.pending[topic];
 }
 
 
@@ -43,7 +56,8 @@ async function boot() {
   const cfg = await (await fetch('topics.json')).json();
   document.title = cfg.siteName + ' - Library';
   state.clips = await allClips();
-  state.queues = await loadQueues();
+  state.cfg = cfg;
+  state.counts = await loadCounts();
   renderTopics(cfg);
   renderChips(cfg);
   renderGrid();
@@ -76,7 +90,7 @@ function renderTopics(cfg) {
     label.textContent = t;
     const count = document.createElement('span');
     count.className = 'count';
-    count.textContent = state.queues[t] ? state.queues[t].items.length : counts.get(t) || 0;
+    count.textContent = state.queues[t] ? state.queues[t].items.length : (state.counts[t] != null ? state.counts[t] : counts.get(t) || 0);
     d.append(label, count);
     d.onclick = () => { state.topic = t; renderTopics(cfg); renderGrid(); };
     el.appendChild(d);
@@ -197,11 +211,30 @@ function renderQueue(grid, queue, cfg) {
   }
 }
 
-function renderGrid() {
+async function renderGrid() {
   const grid = $('#grid');
+  const topic = state.topic;
   grid.classList.remove('queue-grid');
   grid.innerHTML = '';
-  if (state.queues[state.topic]) return renderQueue(grid, state.queues[state.topic], QUEUES[state.topic]);
+  if (topic && QUEUES[topic]) {
+    if (!state.queues[topic]) {
+      $('#empty').hidden = true;
+      const wait = document.createElement('p');
+      wait.style.cssText = 'color:var(--muted);padding:6px 2px;';
+      wait.textContent = 'Loading ' + topic + '\u2026';
+      grid.appendChild(wait);
+      await ensureQueue(topic);
+      if (state.topic !== topic) return;
+      grid.innerHTML = '';
+      if (state.queues[topic] && state.cfg) renderTopics(state.cfg);
+    }
+    if (state.queues[topic]) return renderQueue(grid, state.queues[topic], QUEUES[topic]);
+    const fail = document.createElement('p');
+    fail.style.cssText = 'color:var(--muted);padding:6px 2px;';
+    fail.textContent = 'Could not load ' + topic + '. Check your connection and tap the topic again.';
+    grid.appendChild(fail);
+    return;
+  }
   const clips = state.clips
     .filter(c => state.topic === null || c.topic === state.topic)
     .filter(c => state.tech === null || (c.tags || []).includes(state.tech))
